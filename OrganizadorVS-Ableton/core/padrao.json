@@ -1,0 +1,536 @@
+{
+  "versao": 1,
+  "espaco_segundos": 10,
+  "artistas_conhecidos": [
+    "FHOP"
+  ],
+  "grupos": [
+    {
+      "id": "click_guia",
+      "nome": "Click e guia",
+      "cor": "#F2C94C"
+    },
+    {
+      "id": "bateria",
+      "nome": "Bateria",
+      "cor": "#EB5757"
+    },
+    {
+      "id": "baixo",
+      "nome": "Baixo",
+      "cor": "#9B51E0"
+    },
+    {
+      "id": "guitarras",
+      "nome": "Guitarras",
+      "cor": "#F2994A"
+    },
+    {
+      "id": "teclados",
+      "nome": "Teclados",
+      "cor": "#2F80ED"
+    },
+    {
+      "id": "pads",
+      "nome": "Pads",
+      "cor": "#56CCF2"
+    },
+    {
+      "id": "leads",
+      "nome": "Leads",
+      "cor": "#27AE60"
+    },
+    {
+      "id": "metais",
+      "nome": "Metais",
+      "cor": "#D4A017"
+    },
+    {
+      "id": "efeitos",
+      "nome": "Efeitos",
+      "cor": "#828282"
+    }
+  ],
+  "regras": [
+    {
+      "termo": "click",
+      "nome": "Click",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "guide",
+      "nome": "Guia",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "drums",
+      "nome": "Bateria",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "trap",
+      "nome": "Trap",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "bass synth",
+      "nome": "Baixo Synth",
+      "grupo": "baixo"
+    },
+    {
+      "termo": "bass",
+      "nome": "Baixo",
+      "grupo": "baixo"
+    },
+    {
+      "termo": "eg",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "piano pad",
+      "nome": "Piano Pad",
+      "grupo": "pads"
+    },
+    {
+      "termo": "pad intro",
+      "nome": "Pad Intro",
+      "grupo": "pads"
+    },
+    {
+      "termo": "piano",
+      "nome": "Piano",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "organ",
+      "nome": "Órgão",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "key stranger",
+      "nome": "Key Stranger",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "lead ataque",
+      "nome": "Lead Ataque",
+      "grupo": "leads"
+    },
+    {
+      "termo": "lead riff",
+      "nome": "Lead Riff",
+      "grupo": "leads"
+    },
+    {
+      "termo": "trompetes",
+      "nome": "Trompetes",
+      "grupo": "metais"
+    },
+    {
+      "termo": "sequence fx",
+      "nome": "Sequence FX",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "metronomo",
+      "nome": "Click",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "metronome",
+      "nome": "Click",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "clique",
+      "nome": "Click",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "guia",
+      "nome": "Guia",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "guias",
+      "nome": "Guia",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "cue",
+      "nome": "Guia",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "cues",
+      "nome": "Guia",
+      "grupo": "click_guia"
+    },
+    {
+      "termo": "drum",
+      "nome": "Bateria",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "bateria",
+      "nome": "Bateria",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "kick",
+      "nome": "Bumbo",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "bumbo",
+      "nome": "Bumbo",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "bombo",
+      "nome": "Bumbo",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "snare",
+      "nome": "Caixa",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "caixa",
+      "nome": "Caixa",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "hat",
+      "nome": "Hi-hat",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "hats",
+      "nome": "Hi-hat",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "hihat",
+      "nome": "Hi-hat",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "hi hat",
+      "nome": "Hi-hat",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "chimbal",
+      "nome": "Hi-hat",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "tom",
+      "nome": "Tom",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "toms",
+      "nome": "Tom",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "overhead",
+      "nome": "Overhead",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "overheads",
+      "nome": "Overhead",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "oh",
+      "nome": "Overhead",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "room",
+      "nome": "Room",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "pratos",
+      "nome": "Pratos",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "cymbals",
+      "nome": "Pratos",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "perc",
+      "nome": "Percussão",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "percussion",
+      "nome": "Percussão",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "percussao",
+      "nome": "Percussão",
+      "grupo": "bateria"
+    },
+    {
+      "termo": "baixo",
+      "nome": "Baixo",
+      "grupo": "baixo"
+    },
+    {
+      "termo": "synth bass",
+      "nome": "Baixo Synth",
+      "grupo": "baixo"
+    },
+    {
+      "termo": "baixo synth",
+      "nome": "Baixo Synth",
+      "grupo": "baixo"
+    },
+    {
+      "termo": "sub bass",
+      "nome": "Sub",
+      "grupo": "baixo"
+    },
+    {
+      "termo": "gtr",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "gtrs",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "guitar",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "guitars",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "guitarra",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "guitarras",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "electric guitar",
+      "nome": "Guitarra",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "acoustic",
+      "nome": "Violão",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "acoustic guitar",
+      "nome": "Violão",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "ag",
+      "nome": "Violão",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "violao",
+      "nome": "Violão",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "nylon",
+      "nome": "Violão Nylon",
+      "grupo": "guitarras"
+    },
+    {
+      "termo": "keys",
+      "nome": "Teclado",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "teclado",
+      "nome": "Teclado",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "teclados",
+      "nome": "Teclado",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "orgao",
+      "nome": "Órgão",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "hammond",
+      "nome": "Órgão",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "rhodes",
+      "nome": "Rhodes",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "wurli",
+      "nome": "Wurlitzer",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "synth",
+      "nome": "Synth",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "synths",
+      "nome": "Synth",
+      "grupo": "teclados"
+    },
+    {
+      "termo": "pad",
+      "nome": "Pad",
+      "grupo": "pads"
+    },
+    {
+      "termo": "pads",
+      "nome": "Pad",
+      "grupo": "pads"
+    },
+    {
+      "termo": "strings",
+      "nome": "Strings",
+      "grupo": "pads"
+    },
+    {
+      "termo": "cordas",
+      "nome": "Cordas",
+      "grupo": "pads"
+    },
+    {
+      "termo": "atmosfera",
+      "nome": "Atmosfera",
+      "grupo": "pads"
+    },
+    {
+      "termo": "ambient",
+      "nome": "Ambiente",
+      "grupo": "pads"
+    },
+    {
+      "termo": "lead",
+      "nome": "Lead",
+      "grupo": "leads"
+    },
+    {
+      "termo": "leads",
+      "nome": "Lead",
+      "grupo": "leads"
+    },
+    {
+      "termo": "brass",
+      "nome": "Metais",
+      "grupo": "metais"
+    },
+    {
+      "termo": "metais",
+      "nome": "Metais",
+      "grupo": "metais"
+    },
+    {
+      "termo": "horns",
+      "nome": "Metais",
+      "grupo": "metais"
+    },
+    {
+      "termo": "trompete",
+      "nome": "Trompetes",
+      "grupo": "metais"
+    },
+    {
+      "termo": "trumpet",
+      "nome": "Trompetes",
+      "grupo": "metais"
+    },
+    {
+      "termo": "trumpets",
+      "nome": "Trompetes",
+      "grupo": "metais"
+    },
+    {
+      "termo": "sax",
+      "nome": "Sax",
+      "grupo": "metais"
+    },
+    {
+      "termo": "trombone",
+      "nome": "Trombone",
+      "grupo": "metais"
+    },
+    {
+      "termo": "fx",
+      "nome": "FX",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "sfx",
+      "nome": "FX",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "efeito",
+      "nome": "Efeitos",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "efeitos",
+      "nome": "Efeitos",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "sequence",
+      "nome": "Sequence",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "seq",
+      "nome": "Sequence",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "sequencia",
+      "nome": "Sequência",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "riser",
+      "nome": "Riser",
+      "grupo": "efeitos"
+    },
+    {
+      "termo": "sweep",
+      "nome": "Sweep",
+      "grupo": "efeitos"
+    }
+  ]
+}
