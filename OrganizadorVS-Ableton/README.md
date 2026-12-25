@@ -14,6 +14,18 @@ no Mac e no Windows.
 
 ## 1. Instalar (só uma vez)
 
+> **Se o dispositivo não abrir** (o Live pede o Max ou mostra o dispositivo
+> vazio), instale o Max e mostre ao Live onde ele está:
+>
+> 1. Baixe e instale o Max em <https://cycling74.com/downloads>.
+> 2. No Live, abra **Settings › File & Folder**.
+> 3. Em **Max Application**, clique em **Browse** e escolha o Max que você
+>    instalou.
+>
+> O dispositivo também **não carrega sem um dispositivo de áudio** no Live.
+> Confira em **Settings › Audio** se há uma placa de som (ou a saída do
+> próprio computador) escolhida em **Audio Output Device**.
+
 1. Copie a pasta **OrganizadorVS-Ableton** inteira para um lugar fixo, por
    exemplo **Documentos**. Os arquivos precisam ficar juntos: o
    `Organizador de VS.amxd` usa os arquivos `.js` que estão ao lado dele.
@@ -26,8 +38,8 @@ no Mac e no Windows.
 ## 2. Usar
 
 1. **Acerte o BPM do set antes** (veja "Limitações").
-2. Arraste o zip (ou a pasta) de uma música para o quadrado da esquerda, ou
-   clique em **Escolher zip…** / **Escolher pasta…**. Repita para cada música.
+2. Extraia o zip da música (dois cliques) e arraste a **pasta** para o quadrado
+   da esquerda, ou clique em **Escolher pasta…**. Repita para cada música.
 3. Confira a lista. Áudios que o Organizador não reconheceu vão para o grupo
    **Outros** (cinza) com o próprio nome do arquivo.
 4. Clique em **Incluir na sessão**.
@@ -39,7 +51,7 @@ já criou (a guitarra da música 2 vai para a mesma track da guitarra da música
 ### Onde ficam os áudios
 
 O Organizador copia os áudios para `Música/Organizador de VS/VS/1 - Nome da música/`.
-Os zips e os arquivos originais não são alterados. Para levar os áudios para
+Os arquivos originais não são alterados. Para levar os áudios para
 dentro da pasta do projeto, use **Arquivo › Reunir tudo e salvar** (Collect All
 and Save) no Live.
 
@@ -51,7 +63,7 @@ Ali você muda o espaço entre músicas, os artistas que não devem entrar no
 título, os grupos (nome e cor) e as regras (palavra → nome da track → grupo).
 Por exemplo, para o "Vocal" parar de cair em Outros, crie um grupo "vozes" e a
 regra `{ "termo": "vocal", "nome": "Vocal", "grupo": "vozes" }`.
-Salve o arquivo; vale a partir do próximo zip.
+Salve o arquivo; vale a partir da próxima pasta.
 
 Opcional: `"pasta_vs": "/caminho/para/outra/pasta"` muda onde os áudios são copiados.
 
@@ -77,10 +89,10 @@ Opcional: `"pasta_vs": "/caminho/para/outra/pasta"` muda onde os áudios são co
 ```
 OrganizadorVS-Ableton/
   Organizador de VS.amxd   gerado por ferramentas/montar-device.js (não editar à mão)
-  organizador.js           [node.script]: zip, títulos, regras, plano, cópia
+  organizador.js           [node.script]: títulos, regras, plano, cópia
   organizador_live.js      [js] (ES5): lê e altera o set pelo Live Object Model
   sessao.js                set do Live <-> planejador (puro, testado)
-  arquivos.js              zip, listagem, duração (cabeçalho WAV/AIFF, afinfo no Mac)
+  arquivos.js              listagem, duração (cabeçalho WAV/AIFF, afinfo no Mac)
   core/                    porte para JS de OrganizadorVS/core (manter os dois iguais)
   tests/                   node --test tests/*.test.js
 ```

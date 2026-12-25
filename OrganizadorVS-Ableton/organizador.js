@@ -1,5 +1,5 @@
 // organizador.js — roda no [node.script] do dispositivo.
-// Prepara as músicas (zip, títulos, regras, duração), planeja e copia os áudios.
+// Prepara as músicas (pasta, títulos, regras, duração), planeja e copia os áudios.
 // Quem mexe na sessão do Live é o organizador_live.js, a pedido daqui:
 //   daqui  -> "lerSessao"         -> live: devolve "sessao <json>"
 //   daqui  -> "executar <json>"   -> live: devolve "feito <json>"
@@ -17,7 +17,6 @@ const A = require("./arquivos");
 
 const PASTA = path.join(os.homedir(), "Music", "Organizador de VS");
 const CONFIG = path.join(PASTA, "config.json");
-const TEMP = path.join(os.tmpdir(), "OrganizadorVS-Ableton");
 
 let musicas = []; // { origem, titulo, incerto, stems: [{arquivo, nomeArquivo, nome, grupo, comprimento, duvida}], avisos }
 let ocupado = false;
@@ -64,15 +63,9 @@ async function adicionar(caminhoMax) {
   const origem = A.caminhoDoMax(String(caminhoMax));
   const cfg = carregarConfig();
   const regras = R.compilar(cfg.regras);
-  let pasta = origem;
-  if (/\.zip$/i.test(origem)) {
-    pasta = fs.mkdtempSync(path.join(TEMP, "zip-"));
-    status("Extraindo " + path.basename(origem) + "…");
-    await A.extrairZip(origem, pasta);
-  } else if (!fs.statSync(origem).isDirectory()) {
-    throw new Error("Escolha um zip ou uma pasta com os áudios.");
-  }
-  const audios = A.listarAudios(pasta);
+  if (/\.zip$/i.test(origem)) throw new Error("Zip não é aceito: extraia antes (dois cliques) e use a pasta.");
+  if (!fs.statSync(origem).isDirectory()) throw new Error("Escolha a pasta com os áudios.");
+  const audios = A.listarAudios(origem);
   if (audios.length === 0) throw new Error(`"${path.basename(origem)}" não tem áudios que o Live abre.`);
   const t = T.extrair(path.basename(origem), cfg.artistas_conhecidos);
   const m = {
@@ -99,7 +92,6 @@ async function tarefa(fn) {
 }
 
 Max.addHandler("adicionar", (...partes) => tarefa(async () => {
-  fs.mkdirSync(TEMP, { recursive: true });
   await adicionar(partes.join(" "));
   mostrarLista();
   status(`${musicas.length} música(s) na lista. Clique em "Incluir na sessão".`);
@@ -111,7 +103,6 @@ Max.addHandler("limpar", () => {
   musicas = [];
   pendente = null;
   aguardandoLive = false;
-  fs.rmSync(TEMP, { recursive: true, force: true });
   mostrarLista();
   status("Lista vazia.");
 });
@@ -123,7 +114,7 @@ Max.addHandler("abrirConfig", () => {
 
 Max.addHandler("incluir", () => {
   if (ocupado || aguardandoLive) return status("Aguarde, ainda estou trabalhando…");
-  if (musicas.length === 0) return status("Arraste um zip ou escolha uma pasta primeiro.");
+  if (musicas.length === 0) return status("Arraste ou escolha uma pasta primeiro.");
   aguardandoLive = true;
   const cfg = carregarConfig();
   pendente = { cfg, grupos: S.gruposComOutros(cfg.grupos) };
@@ -170,7 +161,6 @@ Max.addHandler("feito", (json) => {
   const n = musicas.length;
   // limpa mesmo com problema, para um novo clique não incluir tudo de novo
   musicas = [];
-  fs.rmSync(TEMP, { recursive: true, force: true });
   mostrarLista();
   if (r.erros && r.erros.length) {
     for (const e of r.erros) Max.post(e);
@@ -180,5 +170,6 @@ Max.addHandler("feito", (json) => {
   }
 });
 
-fs.rmSync(TEMP, { recursive: true, force: true });
-status("Arraste o zip (ou escolha a pasta) de cada música.");
+// apaga sobras de extrações de versões que aceitavam zip
+fs.rmSync(path.join(os.tmpdir(), "OrganizadorVS-Ableton"), { recursive: true, force: true });
+status("Arraste (ou escolha) a pasta de cada música.");

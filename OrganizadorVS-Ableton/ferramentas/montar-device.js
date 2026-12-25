@@ -57,11 +57,6 @@ function botao(rotulo, p) {
 }
 const msg = (texto, p) => caixa("message", texto, p, { numinlets: 2, numoutlets: 1, outlettype: [""] });
 
-const zip = botao("Escolher zip…", [300, 100, 110, 22]);
-const dlgZip = obj("opendialog", [300, 170, 80, 22], 1, 2);
-zip.ligarA(dlgZip);
-ligar(dlgZip, 0, adicionar);
-
 const pasta = botao("Escolher pasta…", [430, 100, 110, 22]);
 const dlgPasta = obj("opendialog fold", [430, 170, 100, 22], 1, 2);
 pasta.ligarA(dlgPasta);

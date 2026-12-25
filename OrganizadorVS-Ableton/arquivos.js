@@ -1,5 +1,5 @@
 // arquivos.js
-// Zip, listagem de áudios, duração e cópia. Roda no Node do Max (node.script).
+// Listagem de áudios, duração e cópia. Roda no Node do Max (node.script).
 
 const fs = require("fs");
 const path = require("path");
@@ -17,13 +17,6 @@ function ehAudio(nome) {
   if (ignorado(nome)) return false;
   const m = /\.([A-Za-z0-9]+)$/.exec(nome);
   return !!m && EXT_LIVE.has(m[1].toLowerCase());
-}
-
-function entradaZipSegura(entrada) {
-  if (typeof entrada !== "string" || entrada === "") return true;
-  const e = entrada.replace(/\\/g, "/");
-  if (e.startsWith("/") || /^[A-Za-z]:/.test(e)) return false;
-  return e.split("/").every((p) => p !== ".." && !p.includes(":"));
 }
 
 // O Max no Mac entrega caminhos como "Macintosh HD:/Users/..."; o Node precisa de "/Users/...".
@@ -60,29 +53,6 @@ function listarAudios(raiz) {
   };
   visitar(raiz, "", 0);
   return res.sort((a, b) => (a.relativo.toLowerCase() < b.relativo.toLowerCase() ? -1 : 1));
-}
-
-const TAR_WIN = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
-
-// Extrai o zip em destino depois de conferir que nenhuma entrada sai da pasta.
-async function extrairZip(zip, destino) {
-  const lista = WIN ? await executar(TAR_WIN, ["-tf", zip]) : await executar("/usr/bin/unzip", ["-Z1", zip]);
-  if (!lista.ok) {
-    if (WIN && !fs.existsSync(TAR_WIN)) {
-      throw new Error("Não encontrei o tar.exe do Windows. Extraia o zip manualmente e escolha a pasta.");
-    }
-    throw new Error("Não consegui ler o zip (arquivo corrompido ou incompleto?).");
-  }
-  const ruim = lista.saida.split(/\r?\n/).find((e) => e && !entradaZipSegura(e));
-  if (ruim) throw new Error(`O zip contém caminhos que apontam para fora da pasta (${ruim}). Por segurança, foi recusado.`);
-  fs.mkdirSync(destino, { recursive: true });
-  let r;
-  if (WIN) r = await executar(TAR_WIN, ["-xf", zip, "-C", destino]);
-  else {
-    r = await executar("/usr/bin/ditto", ["-x", "-k", zip, destino]);
-    if (!r.ok) r = await executar("/usr/bin/unzip", ["-qq", "-o", zip, "-d", destino]);
-  }
-  if (!r.ok) throw new Error("Falha ao extrair o zip.");
 }
 
 // Duração em segundos de WAV/AIFF lendo o cabeçalho; no Mac, outros formatos via afinfo.
@@ -156,6 +126,6 @@ function nomesDestino(nomes) {
 }
 
 module.exports = {
-  WIN, ignorado, ehAudio, entradaZipSegura, caminhoDoMax, dentroDe, listarAudios, extrairZip,
+  WIN, ignorado, ehAudio, caminhoDoMax, dentroDe, listarAudios,
   duracao, duracaoDoCabecalho, caminhoLivre, nomesDestino,
 };

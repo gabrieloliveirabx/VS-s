@@ -52,12 +52,7 @@ test("segunda inclusão: reaproveita tracks, cria a nova no grupo certo, posiç�
   assert.deepEqual(ex.cues, [{ tempo: 220, nome: "2 - B" }]);
 });
 
-test("arquivos: zip seguro, áudio, destino e caminho do Max", () => {
-  assert.equal(A.entradaZipSegura("Musica/BASS.wav"), true);
-  assert.equal(A.entradaZipSegura("../fora.wav"), false);
-  assert.equal(A.entradaZipSegura("/etc/passwd"), false);
-  assert.equal(A.entradaZipSegura("C:\\Windows\\x.dll"), false);
-  assert.equal(A.entradaZipSegura("a/b.wav:stream"), false);
+test("arquivos: áudio, destino e caminho do Max", () => {
   assert.equal(A.ehAudio("Bass.AIFF"), true);
   assert.equal(A.ehAudio("._BASS.wav"), false);
   assert.equal(A.ehAudio("capa.jpg"), false);
