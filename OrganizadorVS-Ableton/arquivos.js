@@ -48,7 +48,8 @@ function listarAudios(raiz) {
       if (ignorado(e.name)) continue;
       const r = rel ? rel + "/" + e.name : e.name;
       if (e.isDirectory()) visitar(path.join(pasta, e.name), r, nivel + 1);
-      else if (ehAudio(e.name)) res.push({ caminho: path.join(pasta, e.name), relativo: r, nome: e.name });
+      // NFC: nomes vindos de zip podem ter o acento separado da letra
+      else if (ehAudio(e.name)) res.push({ caminho: path.join(pasta, e.name), relativo: r, nome: e.name.normalize("NFC") });
     }
   };
   visitar(raiz, "", 0);

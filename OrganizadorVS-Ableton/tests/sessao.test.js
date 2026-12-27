@@ -88,6 +88,17 @@ test("duração de WAV e AIFF pelo cabeçalho", () => {
   fs.rmSync(dir, { recursive: true });
 });
 
+test("acento separado da letra (comum em zip) é reconhecido", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "orgvs-"));
+  fs.writeFileSync(path.join(dir, "Violão.wav".normalize("NFD")), "");
+  const [a] = A.listarAudios(dir);
+  assert.equal(a.nome, "Violão.wav".normalize("NFC"));
+  assert.ok(fs.existsSync(a.caminho));
+  const regras = R.compilar(require("../core/config").padrao().regras);
+  assert.equal(R.identificar(a.nome, regras).status, "ok");
+  fs.rmSync(dir, { recursive: true });
+});
+
 test("nome sugerido para áudio em dúvida", () => {
   assert.equal(R.nomeSugerido("VOCAL_L 78 BPM.wav"), "Vocal L");
 });

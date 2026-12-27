@@ -67,9 +67,10 @@ async function adicionar(caminhoMax) {
   if (!fs.statSync(origem).isDirectory()) throw new Error("Escolha a pasta com os áudios.");
   const audios = A.listarAudios(origem);
   if (audios.length === 0) throw new Error(`"${path.basename(origem)}" não tem áudios que o Live abre.`);
-  const t = T.extrair(path.basename(origem), cfg.artistas_conhecidos);
+  const nomePasta = path.basename(origem).normalize("NFC");
+  const t = T.extrair(nomePasta, cfg.artistas_conhecidos);
   const m = {
-    origem, titulo: t.titulo || R.semExtensao(path.basename(origem)), incerto: t.incerto, stems: [], avisos: [],
+    origem, titulo: t.titulo || R.semExtensao(nomePasta), incerto: t.incerto, stems: [], avisos: [],
   };
   for (const a of audios) {
     const comprimento = await A.duracao(a.caminho);
