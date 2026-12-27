@@ -26,7 +26,8 @@ Mac também pode pedir permissão para acessar as pastas: clique em **Permitir**
 2. Selecione as pastas de **todas** as músicas do show e arraste para o ícone do
    Organizador. Ou abra o aplicativo e clique em **Escolher pastas…**.
 3. Confira a ordem e os títulos e clique em **Montar show**.
-4. Clique em **Abrir no Logic**. O projeto abre só com os marcadores.
+4. Clique em **Abrir no Logic**. O projeto abre só com os marcadores. Se o Logic pedir
+   para criar uma track, clique em **Create** (Criar); depois você pode apagá-la.
 5. **Nesse mesmo projeto**, vá em **File › Import › Final Cut Pro XML**
    (Arquivo › Importar) e escolha o arquivo **2 - Importar no Logic.fcpxml**, na
    pasta que apareceu no Finder.
@@ -57,6 +58,8 @@ Ableton: espaço entre músicas, artistas que não entram no título, grupos e r
   o Logic as coloca em ordem alfabética. Dentro delas a ordem também é alfabética.
 - **O projeto abre em 120 BPM.** Os áudios tocam no andamento original, mas não
   mude o BPM depois de importar: as músicas podem sair do lugar.
+- **"Fim do show".** É uma região curta e silenciosa no fim da última track. Ela faz o
+  projeto ir até a última música; sem ela, o Logic pode parar de tocar antes.
 - **O espaço entre as músicas** pode ficar até 1 segundo maior, porque cada música
   começa num segundo exato.
 

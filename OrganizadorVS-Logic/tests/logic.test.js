@@ -35,9 +35,12 @@ test("com 10 grupos ou mais, o número ganha zero na frente", () => {
 
 test("fcpxml: posição, mesma track nas duas músicas, texto escapado", () => {
   const a = { url: "file:///a%20b.wav", quadros: 100, canais: 2 };
-  const x = L.fcpxml(plano, grupos, { "0|0": a, "0|1": a, "1|0": a }, 48000);
+  const x = L.fcpxml(plano, grupos, { "0|0": a, "0|1": a, "1|0": a, fim: a }, 48000);
   const clips = x.match(/<asset-clip .*\/>/g);
-  assert.equal(clips.length, 3);
+  assert.equal(clips.length, 4);
+  // silêncio na última track, depois da última música: segura o fim do projeto
+  assert.match(clips[3], /name="Fim do show".*lane="-2" offset="24s".*audioRole="2 Bateria.Bumbo 1 5"/);
+  assert.match(x, /<gap .*duration="25s"/);
   assert.match(clips[0], /name="1 - Canção &amp; Um".*offset="0s".*duration="100\/48000s"/);
   assert.match(clips[2], /lane="-1" offset="18s".*audioRole="1 Click e guia.Click"/);
   assert.match(x, /audioRate="48k"/);
@@ -50,6 +53,14 @@ test("midi: marcadores em UTF-8, no tempo certo", () => {
   assert.ok(b.includes(Buffer.concat([Buffer.from([0, 0xff, 6, nome.length]), nome])));
   // 18 s x 960 = 17280 = 0x81 0x87 0x00
   assert.ok(b.includes(Buffer.concat([Buffer.from([0x81, 0x87, 0, 0xff, 6, 8]), Buffer.from("2 - Dois")])));
+});
+
+test("silêncio: WAV de 1 segundo", () => {
+  const b = Buffer.from(L.silencio(44100), "latin1");
+  assert.equal(b.length, 44 + 88200);
+  assert.equal(b.readUInt32LE(4), b.length - 8);
+  assert.equal(b.readUInt32LE(24), 44100);
+  assert.equal(b.readUInt32LE(40), 88200);
 });
 
 test("taxa do show: a mais comum que o formato aceita", () => {

@@ -33,17 +33,29 @@ function papeis(plano, grupos) {
   return res;
 }
 
+// WAV mudo de 1 segundo, 16 bits mono, como string de bytes.
+function silencio(taxa) {
+  const le = (n, bytes) => Array.from({ length: bytes }, (_, i) => String.fromCharCode((n >>> (8 * i)) & 255)).join("");
+  const dados = taxa * 2;
+  return "RIFF" + le(36 + dados, 4) + "WAVEfmt " + le(16, 4) + le(1, 2) + le(1, 2) + le(taxa, 4) + le(dados, 4)
+    + le(2, 2) + le(16, 2) + "data" + le(dados, 4) + "\x00".repeat(dados);
+}
+
 // arquivos["im|is"] = { url, quadros, canais }, todos na mesma taxa. Os inícios são segundos inteiros.
+// arquivos.fim = o silêncio: o Logic põe o fim do projeto no término da última track (em ordem alfabética),
+// e a reprodução pararia ali se essa track não tocasse até o fim do show.
 function fcpxml(plano, grupos, arquivos, taxa) {
   const papel = papeis(plano, grupos);
-  const lanes = Object.keys(papel);
+  const lanes = Object.keys(papel).sort((a, b) => papel[a].localeCompare(papel[b], "pt"));
   const fim = plano.musicas[plano.musicas.length - 1].fim;
   const assets = [], clips = [];
-  plano.musicas.forEach((m, im) => m.stems.forEach((s, is) => {
-    const a = arquivos[`${im}|${is}`], id = `a${assets.length + 1}`, dur = `${a.quadros}/${taxa}s`;
-    assets.push(`<asset id="${id}" name=${attr(s.nome)} src=${attr(a.url)} start="0s" duration="${dur}" hasAudio="1" audioSources="1" audioChannels="${a.canais}" audioRate="${taxa}"/>`);
-    clips.push(`<asset-clip name=${attr(m.rotulo)} ref="${id}" lane="-${lanes.indexOf(s.chave) + 1}" offset="${s.posicao}s" start="0s" duration="${dur}" audioRole=${attr(papel[s.chave])}/>`);
-  }));
+  const incluir = (a, nome, regiao, chave, posicao) => {
+    const id = `a${assets.length + 1}`, dur = `${a.quadros}/${taxa}s`;
+    assets.push(`<asset id="${id}" name=${attr(nome)} src=${attr(a.url)} start="0s" duration="${dur}" hasAudio="1" audioSources="1" audioChannels="${a.canais}" audioRate="${taxa}"/>`);
+    clips.push(`<asset-clip name=${attr(regiao)} ref="${id}" lane="-${lanes.indexOf(chave) + 1}" offset="${posicao}s" start="0s" duration="${dur}" audioRole=${attr(papel[chave])}/>`);
+  };
+  plano.musicas.forEach((m, im) => m.stems.forEach((s, is) => incluir(arquivos[`${im}|${is}`], s.nome, m.rotulo, s.chave, s.posicao)));
+  incluir(arquivos.fim, "Fim do show", "Fim do show", lanes[lanes.length - 1], fim);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE fcpxml>
 <fcpxml version="1.8">
@@ -52,8 +64,8 @@ function fcpxml(plano, grupos, arquivos, taxa) {
 ${assets.join("\n")}
 </resources>
 <library><event name="Organizador de VS"><project name="Show">
-<sequence format="r1" duration="${fim}s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="${TAXAS[taxa]}"><spine>
-<gap name="Base" offset="0s" start="0s" duration="${fim}s">
+<sequence format="r1" duration="${fim + 1}s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="${TAXAS[taxa]}"><spine>
+<gap name="Base" offset="0s" start="0s" duration="${fim + 1}s">
 ${clips.join("\n")}
 </gap></spine></sequence></project></event></library>
 </fcpxml>
@@ -78,4 +90,4 @@ function midi(plano) {
   return "MThd" + be(6, 4) + be(0, 2) + be(1, 2) + be(480, 2) + "MTrk" + be(ev.length, 4) + ev;
 }
 
-module.exports = { TAXAS, taxaDoShow, papeis, fcpxml, midi };
+module.exports = { TAXAS, taxaDoShow, papeis, silencio, fcpxml, midi };

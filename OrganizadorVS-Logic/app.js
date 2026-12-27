@@ -176,6 +176,9 @@ function montarShow(musicas, cfg) {
         Progress.completedUnitCount++;
       });
     });
+    const mudo = show + "/Audios/Fim do show.wav";
+    gravar(mudo, L.silencio(taxa), $.NSISOLatin1StringEncoding);
+    arquivos.fim = { url: ObjC.unwrap($.NSURL.fileURLWithPath(mudo).absoluteString), quadros: taxa, canais: 1 };
     const mid = show + "/1 - Abrir no Logic.mid", xml = show + "/2 - Importar no Logic.fcpxml";
     gravar(mid, L.midi(plano), $.NSISOLatin1StringEncoding);
     gravar(xml, L.fcpxml(plano, grupos, arquivos, taxa), $.NSUTF8StringEncoding);
@@ -197,9 +200,10 @@ function processar(pastas) {
   if (!musicas) return;
   const r = montarShow(musicas, cfg);
   const fora = musicas.flatMap((m) => m.ilegiveis.map((n) => `• ${m.titulo}: ${n}`));
+  app.activate(); // com outro programa na frente, o macOS seguraria o aviso
   const b = app.displayDialog(
     "Show pronto! Faltam dois passos no Logic:\n\n"
-    + "1. Clique em \"Abrir no Logic\". O projeto abre só com os marcadores.\n\n"
+    + "1. Clique em \"Abrir no Logic\". O projeto abre só com os marcadores. Se o Logic pedir para criar uma track, clique em \"Create\" (Criar).\n\n"
     + "2. Nesse mesmo projeto, vá em File › Import › Final Cut Pro XML (Arquivo › Importar) e escolha \"2 - Importar no Logic.fcpxml\", na pasta que vai aparecer no Finder."
     + (fora.length ? `\n\nFicaram de fora, porque não consegui ler:\n${fora.slice(0, 10).join("\n")}${fora.length > 10 ? `\n… e mais ${fora.length - 10}` : ""}` : ""),
     { withTitle: NOME, buttons: ["Só mostrar a pasta", "Abrir no Logic"], defaultButton: "Abrir no Logic" }).buttonReturned;
