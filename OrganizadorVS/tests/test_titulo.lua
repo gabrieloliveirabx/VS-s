@@ -34,6 +34,12 @@ B.teste("palavras de ruído", function()
   B.igual(T.extrair("VS - Indesculpavel - Multitracks.zip", art).titulo, "Indesculpavel")
 end)
 
+B.teste("número da ordem na frente não é o título", function()
+  B.igual(T.extrair("1 - Canção & Fé", art).titulo, "Canção & Fé")
+  B.igual(T.extrair("02 - 78 BPM - Coração", art).titulo, "Coração")
+  B.igual(T.extrair("7", art).titulo, "7")
+end)
+
 B.teste("vazio ou genérico é incerto", function()
   local r = T.extrair("FHOP - 78 BPM - Bm.zip", art)
   B.igual(r.incerto, true) B.igual(r.titulo, "")

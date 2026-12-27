@@ -81,6 +81,8 @@ function extrair(nomeOrigem, artistas) {
     s = R.aparar(s.replace(/\s+/g, " "));
     if (s !== "") restantes.push(s);
   }
+  // "1 - Canção": o número na frente é a ordem da música
+  if (restantes.length > 1 && /^\d{1,2}$/.test(restantes[0])) restantes.shift();
   const titulo = capitalizar(restantes[0] || "");
   const norm = R.normalizar(titulo, NORM);
   if (titulo === "") return { titulo: "", incerto: true, motivo: "vazio" };

@@ -128,6 +128,9 @@ test("títulos", () => {
   assert.equal(v.titulo, "");
   assert.equal(T.extrair("120 - 78bpm", art).incerto, true);
   assert.equal(T.extrair("Nova Pasta", art).incerto, true);
+  assert.equal(T.extrair("1 - Canção & Fé", art).titulo, "Canção & Fé");
+  assert.equal(T.extrair("02 - 78 BPM - Coração", art).titulo, "Coração");
+  assert.equal(T.extrair("7", art).titulo, "7");
 });
 
 test("rótulo e pasta", () => {

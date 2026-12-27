@@ -130,6 +130,8 @@ function T.extrair(nomeOrigem, artistas)
     s = R.aparar(s:gsub("%s+", " "))
     if s ~= "" then restantes[#restantes + 1] = s end
   end
+  -- "1 - Canção": o número na frente é a ordem da música
+  if #restantes > 1 and restantes[1]:find("^%d%d?$") then table.remove(restantes, 1) end
   local bruto = restantes[1] or ""
   local titulo = T.capitalizar(bruto)
   local norm = R.normalizar(titulo, { manterExtensao = true, manterBpm = true })
